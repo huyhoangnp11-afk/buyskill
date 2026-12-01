@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "sealedAt": "2026-12-01T05:47:58.382Z",
+  "files": {
+    ".fde-harness/scoring/holdout.json": "4e36309b7dc1606dbc1a1e420a0b3ebda737e69237efa51c461d67232a3337df",
+    ".fde-harness/policy.json": "c7801a9ee45b63f6774fa4578e774a112a2c9e8e41d61da26231e1ed59a16ea8"
+  }
+}

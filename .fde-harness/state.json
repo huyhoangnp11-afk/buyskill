@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "projectName": "buyskill",
+  "stack": "node-ts",
+  "goal": "Ship BuySkill v2.2 Zero-API Core, Stealth Cloaking, Multi-Objective Cart Optimizer, Antigravity Plugin/Skill, Stitch Mobile-First Web Chatbot, Cloudflare Edge Redirector, and public GitHub repository",
+  "phase": "release",
+  "decisions": [
+    {
+      "timestamp": "2026-12-01T05:59:47.097Z",
+      "text": "Use built-in node:sqlite + esbuild CLI + Stitch Mobile UI + Cloudflare Worker EDGE_REDIRECTOR defaulting to DIRECT_AN_REDIR (17347630053)"
+    },
+    {
+      "timestamp": "2026-12-01T15:56:00.000Z",
+      "text": "Upgrade to v2.1 stateless /p/{slug}.{token} cloaking + v2.2 Multi-Objective Cart Optimizer (LOWEST_PRICE, SAME_SHOP, FASTEST_DELIVERY) and publish public GitHub repo huyhoangnp11-afk/buyskill"
+    }
+  ],
+  "blockers": [],
+  "checkpoints": [
+    {
+      "timestamp": "2026-12-01T05:47:58.374Z",
+      "note": "Initialized .fde-harness for detected stack 'node-ts'"
+    },
+    {
+      "timestamp": "2026-12-01T05:59:47.165Z",
+      "note": "All 9 unit tests, HTTP smoke, Vite build, CLI bundle, and Edge Worker typecheck passed"
+    },
+    {
+      "timestamp": "2026-12-01T15:56:00.000Z",
+      "note": "Verified v2.2 12/12 tests, 100/100 public & holdout FDE scores, and prepared public GitHub release"
+    }
+  ],
+  "updatedAt": "2026-12-01T15:56:00.000Z"
+}

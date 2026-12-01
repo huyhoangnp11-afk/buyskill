@@ -1,0 +1,11 @@
+{"timestamp":"2026-12-01T05:59:51.466Z","tag":"all","sealStatus":"VALID","publicScore":100,"holdoutScore":100,"divergence":0,"durationMs":4241}
+{"timestamp":"2026-12-01T05:59:55.826Z","tag":"all","sealStatus":"VALID","publicScore":100,"holdoutScore":100,"divergence":0,"durationMs":4287}
+{"timestamp":"2026-12-01T06:21:23.260Z","tag":"all","sealStatus":"VALID","publicScore":78.9,"holdoutScore":100,"divergence":-21.1,"durationMs":4472}
+{"timestamp":"2026-12-01T06:58:17.380Z","tag":"all","sealStatus":"VALID","publicScore":100,"holdoutScore":100,"divergence":0,"durationMs":4854}
+{"timestamp":"2026-12-01T07:42:09.063Z","tag":"all","sealStatus":"VALID","publicScore":100,"holdoutScore":100,"divergence":0,"durationMs":5053}
+{"timestamp":"2026-12-01T07:48:18.261Z","tag":"smoke","sealStatus":"VALID","publicScore":100,"holdoutScore":null,"divergence":null,"durationMs":2693}
+{"timestamp":"2026-12-01T11:41:02.805Z","tag":"smoke","sealStatus":"VALID","publicScore":100,"holdoutScore":null,"divergence":null,"durationMs":3310}
+{"timestamp":"2026-12-01T12:54:51.590Z","tag":"all","sealStatus":"VALID","publicScore":78.9,"holdoutScore":100,"divergence":-21.1,"durationMs":4912}
+{"timestamp":"2026-12-01T12:55:43.050Z","tag":"all","sealStatus":"VALID","publicScore":100,"holdoutScore":100,"divergence":0,"durationMs":4790}
+{"timestamp":"2026-12-01T15:35:04.570Z","tag":"all","sealStatus":"VALID","publicScore":100,"holdoutScore":100,"divergence":0,"durationMs":4828}
+{"timestamp":"2026-12-01T16:00:26.335Z","tag":"all","sealStatus":"VALID","publicScore":100,"holdoutScore":100,"divergence":0,"durationMs":6292}

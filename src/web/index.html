@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>BuySkill Shield — Trợ Lý Mua Sắm Thông Minh Shopee VN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-header">
+        <div class="brand-lockup">
+          <div class="brand-shield" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 3l7 3v5c0 5-3.2 8.7-7 10-3.8-1.3-7-5-7-10V6l7-3z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+          </div>
+          <div>
+            <h1>BuySkill Shield</h1>
+            <p class="brand-subtitle">Trợ lý chống hàng giả & săn deal Shopee VN</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="persona-switch" role="radiogroup" aria-label="Chế độ lọc ngân sách">
+            <label class="persona-option">
+              <input type="radio" name="persona" value="VALUE_FIRST" checked />
+              <span>Tối ưu tiền</span>
+            </label>
+            <label class="persona-option">
+              <input type="radio" name="persona" value="QUALITY_FIRST" />
+              <span>Chất lượng đỉnh</span>
+            </label>
+          </div>
+
+          <button type="button" id="open-tools-btn" class="ghost-action-btn" aria-label="Mở công cụ kho Xtra và bọc link">
+            Kho &amp; Link
+          </button>
+        </div>
+      </header>
+
+      <section class="safety-strip" id="safety-strip" aria-live="polite">
+        <span class="strip-badge strip-countdown" id="campaign-pill">Đang tải lịch Sale...</span>
+        <span class="strip-badge strip-shield">Chống hàng giả 3 tầng (Mall / 4.7⭐+)</span>
+      </section>
+
+      <main class="chat-stream" id="chat-stream" aria-live="polite">
+        <article class="welcome-card">
+          <h2>Nhập món bạn cần mua trên Shopee VN</h2>
+          <p>
+            Hệ thống tự động lọc thuộc tính cứng (không bao giờ nhầm da dầu / da khô), chặn shop trôi nổi Nhóm A, chấm
+            điểm theo ngân sách và xuất link chính hãng kèm gian hàng Mall dự phòng.
+          </p>
+        </article>
+      </main>
+
+      <footer class="composer-dock">
+        <div class="quick-chips" role="group" aria-label="Gợi ý tìm nhanh">
+          <button type="button" class="chip-btn" data-prompt="esp32 type c; mạch cầu h điều khiển động cơ; cảm biến siêu âm">
+            Giỏ 3 món Robot ESP32
+          </button>
+          <button type="button" class="chip-btn" data-prompt="tư vấn sữa rửa mặt cho da khô nhạy cảm">
+            Sữa rửa mặt da khô
+          </button>
+          <button type="button" class="chip-btn" data-prompt="tìm gel rửa mặt cho da dầu mụn chính hãng">
+            Sữa rửa mặt da dầu mụn
+          </button>
+          <button type="button" class="chip-btn" data-prompt="củ sạc nhanh 20W cho iPhone dưới 250k">
+            Củ sạc nhanh 20W &lt;250k
+          </button>
+          <button type="button" class="chip-btn" data-prompt="chuột không dây silent văn phòng dưới 350k">
+            Chuột silent văn phòng
+          </button>
+          <button type="button" class="chip-btn" data-prompt="sữa rửa mặt cerave 30k shop thường không cần mall">
+            Test chặn hàng rẻ bất thường
+          </button>
+        </div>
+
+        <form id="chat-form" class="composer-form">
+          <div class="opt-toolbar" role="group" aria-label="Tùy chọn tối ưu hóa">
+            <div class="opt-switch" role="radiogroup" aria-label="Tiêu chí ưu tiên">
+              <label class="opt-option">
+                <input type="radio" name="optimize" value="BALANCED" checked />
+                <span>Cân bằng</span>
+              </label>
+              <label class="opt-option">
+                <input type="radio" name="optimize" value="LOWEST_PRICE" />
+                <span>Giá rẻ nhất</span>
+              </label>
+              <label class="opt-option">
+                <input type="radio" name="optimize" value="SAME_SHOP" />
+                <span>Gom chung shop</span>
+              </label>
+              <label class="opt-option">
+                <input type="radio" name="optimize" value="FASTEST_DELIVERY" />
+                <span>Giao nhanh</span>
+              </label>
+            </div>
+            <label for="region-select" class="visually-hidden">Khu vực nhận hàng</label>
+            <select id="region-select" class="region-select" aria-label="Khu vực nhận hàng">
+              <option value="HCM">Nhận tại TP.HCM</option>
+              <option value="HN">Nhận tại Hà Nội</option>
+              <option value="VN_OTHER">Tỉnh thành khác</option>
+            </select>
+          </div>
+
+          <div class="composer-row">
+            <label for="chat-input" class="visually-hidden">Nhu cầu mua sắm Shopee VN</label>
+            <textarea
+              id="chat-input"
+              rows="1"
+              placeholder="Nhập 1 món hoặc nhiều món cách nhau bằng dấu ; (VD: esp32 type c; mạch cầu h; siêu âm)..."
+              required
+            ></textarea>
+            <button type="submit" id="send-button" class="send-btn" aria-label="Gửi yêu cầu phân tích">
+              Phân tích
+            </button>
+          </div>
+
+          <div class="composer-meta">
+            <label class="toggle-label">
+              <input type="checkbox" id="artemis-toggle" />
+              <span>Hỗ trợ Giữ Deal Artemis (dừng trước bước thanh toán)</span>
+            </label>
+          </div>
+        </form>
+      </footer>
+    </div>
+
+    <dialog id="tools-dialog" closedby="any" aria-labelledby="tools-dialog-title">
+      <div class="dialog-panel">
+        <header class="dialog-header">
+          <h2 id="tools-dialog-title">Kho Xtra Nội Bộ &amp; Công Cụ Bọc Link</h2>
+          <button type="button" id="close-tools-btn" class="dialog-close-btn" aria-label="Đóng hộp thoại">
+            Đóng
+          </button>
+        </header>
+
+        <div class="dialog-body">
+          <section class="dialog-section">
+            <h3>Bọc nhanh URL Shopee thật</h3>
+            <p>Dán link sản phẩm hoặc gian hàng Shopee để làm sạch tham số và gắn mã theo dõi chuẩn.</p>
+            <form id="wrap-form" class="wrap-form">
+              <label for="wrap-url-input" class="visually-hidden">URL Shopee</label>
+              <input
+                id="wrap-url-input"
+                type="url"
+                placeholder="https://shopee.vn/product/812449960/16381596339?sp_atk=..."
+                required
+              />
+              <button type="submit" class="secondary-btn">Tạo Link Sạch</button>
+            </form>
+            <div id="wrap-output" class="wrap-result" hidden></div>
+          </section>
+
+          <section class="dialog-section">
+            <h3>Sản phẩm đã xác minh trong SQLite (<span id="catalog-count">0</span>)</h3>
+            <ul id="catalog-list" class="catalog-list"></ul>
+          </section>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

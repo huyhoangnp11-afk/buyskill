@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "suite": "public",
+  "stack": "node-ts",
+  "checks": [
+    {
+      "id": "memory-state-valid",
+      "description": "Externalized memory state.json parses and keeps required fields",
+      "type": "json_valid",
+      "path": ".fde-harness/state.json",
+      "requiredKeys": [
+        "goal",
+        "phase",
+        "decisions",
+        "checkpoints"
+      ],
+      "weight": 1,
+      "tags": [
+        "smoke"
+      ]
+    },
+    {
+      "id": "no-hardcoded-secrets",
+      "description": "Prevent hardcoded API tokens in workspace source files",
+      "type": "regex_absent",
+      "scanDir": ".",
+      "extensions": [
+        ".js",
+        ".mjs",
+        ".cjs",
+        ".ts",
+        ".tsx",
+        ".py",
+        ".rs",
+        ".go",
+        ".json",
+        ".env"
+      ],
+      "pattern": "(sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AIza[0-9A-Za-z\\-_]{20,})",
+      "weight": 2,
+      "tags": [
+        "smoke",
+        "security"
+      ]
+    },
+    {
+      "id": "npm-typecheck",
+      "description": "Run project typecheck script",
+      "type": "command",
+      "command": "npm run typecheck",
+      "expectExit": 0,
+      "timeoutMs": 15000,
+      "weight": 3,
+      "tags": [
+        "smoke"
+      ]
+    },
+    {
+      "id": "npm-build",
+      "description": "Run project build script",
+      "type": "command",
+      "command": "npm run build",
+      "expectExit": 0,
+      "timeoutMs": 25000,
+      "weight": 3,
+      "tags": [
+        "full"
+      ]
+    },
+    {
+      "id": "npm-test",
+      "description": "Run project test suite",
+      "type": "command",
+      "command": "npm test",
+      "expectExit": 0,
+      "timeoutMs": 25000,
+      "weight": 4,
+      "tags": [
+        "smoke",
+        "full"
+      ]
+    },
+    {
+      "id": "edge-typecheck",
+      "description": "Typecheck Cloudflare Edge Redirector Worker",
+      "type": "command",
+      "command": "npm --prefix edge-redirector run typecheck",
+      "expectExit": 0,
+      "timeoutMs": 15000,
+      "weight": 2,
+      "tags": [
+        "full"
+      ]
+    },
+    {
+      "id": "artifact-design-md",
+      "description": "Verify Google Stitch DESIGN.md exists",
+      "type": "file_exists",
+      "path": "DESIGN.md",
+      "weight": 1,
+      "tags": [
+        "smoke"
+      ]
+    },
+    {
+      "id": "artifact-cli-bundle",
+      "description": "Verify bundled standalone CLI script exists",
+      "type": "file_exists",
+      "path": "scripts/buyskill-cli.mjs",
+      "weight": 1,
+      "tags": [
+        "smoke"
+      ]
+    },
+    {
+      "id": "artifact-plugin-manifest",
+      "description": "Verify Antigravity plugin manifest exists",
+      "type": "file_exists",
+      "path": ".agents/plugins/buyskill/plugin.json",
+      "weight": 1,
+      "tags": [
+        "smoke"
+      ]
+    },
+    {
+      "id": "artifact-edge-wrangler",
+      "description": "Verify Cloudflare Edge Redirector wrangler.jsonc exists",
+      "type": "file_exists",
+      "path": "edge-redirector/wrangler.jsonc",
+      "weight": 1,
+      "tags": [
+        "smoke"
+      ]
+    }
+  ]
+}

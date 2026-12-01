@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "stack": "node-ts",
+  "protectedPaths": [
+    ".fde-harness/scoring/holdout.json",
+    ".fde-harness/scoring/.seal.json",
+    ".fde-harness/policy.json"
+  ],
+  "protectedPathAction": "force_ask",
+  "maxWritesPerSession": 40,
+  "loopThreshold": 3,
+  "stopGate": {
+    "enabled": true,
+    "tag": "smoke",
+    "minScore": 100,
+    "timeoutMs": 15000
+  },
+  "minHoldoutScore": 100,
+  "extraDenyCommands": [],
+  "extraAskCommands": []
+}

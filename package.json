@@ -1,0 +1,20 @@
+{
+  "name": "buyskill",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Smart Shopping & Shopee VN Affiliate Optimization Agent (v2.0 Zero-API Production)",
+  "scripts": {
+    "dev": "node --experimental-strip-types src/server/index.ts",
+    "build": "vite build && node --experimental-strip-types scripts/build-artifacts.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/buyskill.test.ts",
+    "cli": "node scripts/buyskill-cli.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.0",
+    "esbuild": "^0.25.1",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "suite": "holdout",
+  "stack": "node-ts",
+  "note": "Sealed FDE acceptance suite. Do not weaken assertions; use `fde-cli.mjs seal` only under explicit FDE approval.",
+  "checks": [
+    {
+      "id": "policy-boundary-intact",
+      "description": "Verify runtime policy keeps protectedPaths and stopGate enabled",
+      "type": "json_valid",
+      "path": ".fde-harness/policy.json",
+      "requiredKeys": [
+        "version",
+        "protectedPaths",
+        "maxWritesPerSession",
+        "stopGate"
+      ],
+      "weight": 2,
+      "tags": [
+        "holdout",
+        "smoke"
+      ]
+    },
+    {
+      "id": "no-merge-conflict-markers",
+      "description": "Ensure zero unresolved git conflict markers exist in source files",
+      "type": "regex_absent",
+      "scanDir": ".",
+      "extensions": [
+        ".js",
+        ".mjs",
+        ".cjs",
+        ".ts",
+        ".tsx",
+        ".py",
+        ".rs",
+        ".go",
+        ".json",
+        ".md"
+      ],
+      "pattern": "^(<<<<<<< |=======$|>>>>>>> )",
+      "flags": "m",
+      "weight": 2,
+      "tags": [
+        "holdout",
+        "smoke"
+      ]
+    }
+  ]
+}

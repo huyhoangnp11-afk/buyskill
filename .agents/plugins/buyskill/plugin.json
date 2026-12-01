@@ -1,0 +1,7 @@
+{
+  "name": "buyskill",
+  "displayName": "BuySkill v2.0 — Smart Shopping & Affiliate Agent",
+  "version": "2.0.0",
+  "description": "Zero-API Shopee VN Smart Shopping Agent with 3-tier anti-fake protection, persona scoring, SQLite hybrid cache, automatic an_redir/Edge affiliate wrapping, campaign timing, and optional Artemis checkout assist.",
+  "author": "G45"
+}
